@@ -196,7 +196,6 @@ const WEB_SEARCH = {
   max_uses: 3,
   user_location: {
     type: "approximate",
-    country: "GH",
     city: "Accra",
     timezone: "Africa/Accra",
   },
