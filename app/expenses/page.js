@@ -4,9 +4,9 @@ import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabaseClient'; // adjust path if needed
 
 const forestGreen = '#26472d';
-const mossGreen = '#698e36';
-const cream = '#f5efe4';
-const rust = '#8a4a2a';
+const mossGreen = '#52796f';
+const cream = '#f7f3e8';
+const rust = '#b5542f';
 
 export default function ExpensesPage() {
   const [expenses, setExpenses] = useState([]);
@@ -90,7 +90,7 @@ export default function ExpensesPage() {
           <p style={{ color: '#888', fontSize: '13px', letterSpacing: '1px', margin: 0 }}>
             TOTAL EXPENSES
           </p>
-          <p style={{ color: rust, fontSize: '32px', fontWeight: 700, fontFamily: 'monospace', margin: '4px 0 0' }}>
+          <p style={{ color: rust, fontSize: '32px', fontWeight: 700, fontVariantNumeric: 'tabular-nums', margin: '4px 0 0' }}>
             GH₵{totalExpenses.toFixed(2)}
           </p>
         </div>
@@ -206,7 +206,7 @@ export default function ExpensesPage() {
                   {new Date(exp.expense_date).toLocaleDateString('en-GB')}
                 </p>
               </div>
-              <p style={{ margin: 0, fontFamily: 'monospace', fontWeight: 700, color: rust, fontSize: '18px' }}>
+              <p style={{ margin: 0, fontVariantNumeric: 'tabular-nums', fontWeight: 700, color: rust, fontSize: '18px' }}>
                 GH₵{Number(exp.amount).toFixed(2)}
               </p>
             </div>

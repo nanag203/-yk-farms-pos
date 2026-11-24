@@ -6,35 +6,76 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-body {
-  padding-bottom: 84px; /* space for bottom nav */
+html {
+  background: #f7f3e8;
 }
 
+body {
+  padding-bottom: 96px; /* space for bottom nav */
+  font-family: var(--font-poppins), Poppins, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Shared card used across every page */
 .receipt-card {
   background: #fff;
-  border: 1px solid rgba(31, 61, 43, 0.12);
-  border-radius: 10px;
+  border: 1px solid rgba(38, 71, 45, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(38, 71, 45, 0.05), 0 4px 16px rgba(38, 71, 45, 0.05);
   position: relative;
 }
 
-.receipt-card::before {
-  content: '';
-  position: absolute;
-  top: -1px;
-  left: 12px;
-  right: 12px;
-  height: 2px;
-  background-image: linear-gradient(90deg, rgba(31,61,43,0.25) 50%, transparent 50%);
-  background-size: 8px 2px;
+/* Dashed edge for the main metric cards (brand detail) */
+.metric-card {
+  background: #fff;
+  border: 1.5px dashed rgba(38, 71, 45, 0.22);
+  border-radius: 16px;
+  position: relative;
 }
 
-.tabular {
+/* Numbers line up nicely without a monospace font */
+.tabular,
+.font-mono {
   font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* Inputs and selects get a consistent, roomy look everywhere */
+input:not([type='checkbox']):not([type='radio']),
+select,
+textarea {
+  border-radius: 12px;
+  font-size: 16px; /* stops iPhone zooming in on focus */
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #52796f !important;
+  box-shadow: 0 0 0 3px rgba(82, 121, 111, 0.18);
+}
+
+button {
+  transition: transform 120ms ease, opacity 120ms ease, background 150ms ease;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 :focus-visible {
-  outline: 2px solid #D9A441;
+  outline: 2px solid #e8b84b;
   outline-offset: 2px;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up {
+  animation: fadeUp 320ms ease both;
 }
 
 @media (prefers-reduced-motion: reduce) {

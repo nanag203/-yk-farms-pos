@@ -4,9 +4,9 @@ import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabaseClient'; // adjust path if needed
 
 const forestGreen = '#26472d';
-const mossGreen = '#698e36';
-const cream = '#f5efe4';
-const rust = '#8a4a2a';
+const mossGreen = '#52796f';
+const cream = '#f7f3e8';
+const rust = '#b5542f';
 
 export default function PurchasesPage() {
   const [suppliers, setSuppliers] = useState([]);
@@ -216,7 +216,7 @@ export default function PurchasesPage() {
                   {new Date(p.purchase_date).toLocaleDateString('en-GB')}
                 </p>
               </div>
-              <p style={{ margin: 0, fontFamily: 'monospace', fontWeight: 700, color: rust, fontSize: '16px' }}>
+              <p style={{ margin: 0, fontVariantNumeric: 'tabular-nums', fontWeight: 700, color: rust, fontSize: '16px' }}>
                 GH₵{Number(p.cost_price).toFixed(2)}/crate
               </p>
             </div>

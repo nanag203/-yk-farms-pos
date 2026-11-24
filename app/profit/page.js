@@ -4,9 +4,9 @@ import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabaseClient'; // adjust path if needed
 
 const forestGreen = '#26472d';
-const mossGreen = '#698e36';
-const cream = '#f5efe4';
-const rust = '#8a4a2a';
+const mossGreen = '#52796f';
+const cream = '#f7f3e8';
+const rust = '#b5542f';
 
 export default function ProfitPage() {
   const [loading, setLoading] = useState(true);
@@ -107,7 +107,7 @@ export default function ProfitPage() {
                   color: netProfit >= 0 ? '#fff' : '#ffb4a2',
                   fontSize: '36px',
                   fontWeight: 700,
-                  fontFamily: 'monospace',
+                  fontVariantNumeric: 'tabular-nums',
                   margin: '4px 0 0',
                 }}
               >
@@ -151,7 +151,7 @@ export default function ProfitPage() {
                     }}
                   >
                     <span style={{ color: '#333' }}>{b.name}</span>
-                    <span style={{ fontFamily: 'monospace', fontWeight: 600, color: forestGreen }}>
+                    <span style={{ fontVariantNumeric: 'tabular-nums', fontWeight: 600, color: forestGreen }}>
                       GH₵{(b.revenue - b.cost).toFixed(2)}
                     </span>
                   </div>
@@ -179,7 +179,7 @@ function SummaryCard({ label, value, color, full }) {
       }}
     >
       <p style={{ color: '#888', fontSize: '12px', letterSpacing: '1px', margin: 0 }}>{label}</p>
-      <p style={{ color, fontSize: '22px', fontWeight: 700, fontFamily: 'monospace', margin: '4px 0 0' }}>
+      <p style={{ color, fontSize: '22px', fontWeight: 700, fontVariantNumeric: 'tabular-nums', margin: '4px 0 0' }}>
         GH₵{value.toFixed(2)}
       </p>
     </div>
