@@ -4,7 +4,6 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Image from 'next/image'
 import { createClient } from '@/lib/supabaseClient'
-import { brand } from '@/lib/brand'
 
 export default function LoginPage() {
   const router = useRouter()
@@ -33,104 +32,97 @@ export default function LoginPage() {
   }
 
   return (
-    <div style={{
-      minHeight: '100vh',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      background: brand.cream,
-      padding: '1rem',
-      fontFamily: "'Poppins', sans-serif",
-    }}>
-      <form onSubmit={handleLogin} style={{
-        background: 'white',
-        padding: '2.5rem 2rem',
-        borderRadius: '16px',
-        boxShadow: '0 4px 20px rgba(38,71,45,0.1)',
-        width: '100%',
-        maxWidth: '380px',
-      }}>
-        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1.5rem' }}>
-          <Image
-            src="/IMG_2335.jpeg"
+    <main className="min-h-screen bg-cream flex flex-col" style={{ paddingBottom: 0 }}>
+      {/* Green hero with drifting circles */}
+      <div className="relative overflow-hidden bg-forest text-cream px-6 pt-14 pb-28 rounded-b-[36px]">
+        <div className="absolute -top-20 -right-16 w-56 h-56 rounded-full bg-forest-light opacity-60 float-a" />
+        <div className="absolute top-24 -left-12 w-32 h-32 rounded-full bg-gold opacity-10 float-b" />
+        <div
+          className="absolute bottom-4 right-10 w-16 h-16 rounded-full bg-gold opacity-20 float-b"
+          style={{ animationDelay: '1.2s' }}
+        />
 
-            alt="Yeboah Kudom Farms"
-            width={220}
-            height={83}
-            style={{ height: 'auto', width: '70%', maxWidth: '220px' }}
-            priority
-          />
-        </div>
-
-        <h1 style={{
-          fontSize: '1rem',
-          fontWeight: 600,
-          marginBottom: '1.5rem',
-          color: brand.forestGreen,
-          textAlign: 'center',
-          letterSpacing: '0.02em',
-        }}>
-          Admin Login
-        </h1>
-
-        <label style={{ display: 'block', marginBottom: '0.85rem' }}>
-          <span style={{ fontSize: '0.82rem', color: '#666', fontWeight: 500 }}>Email</span>
-          <input
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            style={{
-              width: '100%', padding: '0.65rem 0.75rem', marginTop: '0.3rem',
-              border: '1px solid #d8d8d8', borderRadius: '8px',
-              fontFamily: 'inherit', fontSize: '0.95rem',
-              outline: 'none',
-            }}
-          />
-        </label>
-
-        <label style={{ display: 'block', marginBottom: '1.1rem' }}>
-          <span style={{ fontSize: '0.82rem', color: '#666', fontWeight: 500 }}>Password</span>
-          <input
-            type="password"
-            required
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            style={{
-              width: '100%', padding: '0.65rem 0.75rem', marginTop: '0.3rem',
-              border: '1px solid #d8d8d8', borderRadius: '8px',
-              fontFamily: 'inherit', fontSize: '0.95rem',
-              outline: 'none',
-            }}
-          />
-        </label>
-
-        {error && (
-          <p style={{ color: '#b91c1c', fontSize: '0.85rem', marginBottom: '1rem' }}>
-            {error}
+        <div className="relative flex flex-col items-center text-center">
+          {/* Logo with a slowly turning gold ring */}
+          <div className="relative w-28 h-28 mb-5 pop-in">
+            <div className="absolute inset-0 rounded-full border-2 border-dashed border-gold/70 spin-slow" />
+            <div className="absolute inset-2 rounded-full overflow-hidden bg-cream ring-4 ring-forest-light">
+              <Image
+                src="/IMG_2335.jpeg"
+                alt="Yeboah Kudom Farms"
+                width={112}
+                height={112}
+                className="w-full h-full object-cover"
+                priority
+              />
+            </div>
+          </div>
+          <p
+            className="text-[11px] tracking-[0.22em] uppercase text-gold font-semibold fade-up"
+            style={{ animationDelay: '200ms' }}
+          >
+            Yeboah Kudom Farms
           </p>
-        )}
+          <h1 className="text-2xl font-semibold mt-2 fade-up" style={{ animationDelay: '280ms' }}>
+            Welcome back <span className="wobble">🥚</span>
+          </h1>
+          <p className="text-sm text-cream/70 mt-1 fade-up" style={{ animationDelay: '340ms' }}>
+            Growing Quality, Feeding the Future
+          </p>
+        </div>
+      </div>
 
-        <button
-          type="submit"
-          disabled={loading}
-          style={{
-            width: '100%', padding: '0.75rem', background: brand.forestGreen,
-            color: 'white', border: 'none', borderRadius: '8px',
-            fontWeight: 600, fontFamily: 'inherit', fontSize: '0.95rem',
-            cursor: 'pointer', transition: 'opacity 0.15s',
-          }}
+      {/* Login card */}
+      <div className="px-5 -mt-16 relative flex-1">
+        <form
+          onSubmit={handleLogin}
+          className="receipt-card shadow-lift p-6 max-w-sm mx-auto rise"
+          style={{ animationDelay: '250ms' }}
         >
-          {loading ? 'Logging in...' : 'Log In'}
-        </button>
+          <h2 className="text-base font-semibold text-forest mb-5 text-center tracking-wide">Admin Login</h2>
 
-        <p style={{
-          textAlign: 'center', marginTop: '1.5rem', fontSize: '0.75rem',
-          color: '#999', letterSpacing: '0.02em',
-        }}>
-          Growing Quality, Feeding the Future
+          <label className="block mb-3.5">
+            <span className="text-[13px] text-ink/60 font-medium">Email</span>
+            <input
+              type="email"
+              required
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="w-full mt-1.5 px-3.5 py-3 border border-forest/15 bg-cream/40"
+            />
+          </label>
+
+          <label className="block mb-4">
+            <span className="text-[13px] text-ink/60 font-medium">Password</span>
+            <input
+              type="password"
+              required
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="w-full mt-1.5 px-3.5 py-3 border border-forest/15 bg-cream/40"
+            />
+          </label>
+
+          {error && <p className="text-clay text-sm mb-4 pop-in">{error}</p>}
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="shine w-full py-3.5 rounded-xl bg-forest text-cream font-semibold disabled:opacity-70"
+          >
+            {loading ? 'Logging in…' : 'Log In'}
+          </button>
+        </form>
+
+        <p
+          className="text-center text-[11px] text-ink/40 mt-6 mb-8 tracking-wide fade-up"
+          style={{ animationDelay: '600ms' }}
+        >
+          Powered by <span className="font-semibold text-forest/70">Sikasɛm</span>
         </p>
-      </form>
-    </div>
+      </div>
+    </main>
   )
 }

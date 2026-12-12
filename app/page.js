@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { supabase, createClient } from '@/lib/supabaseClient';
 import BottomNav from '@/components/BottomNav';
+import CountUp from '@/components/CountUp';
 import { useRouter } from 'next/navigation';
 
 function money(n) {
@@ -145,15 +146,16 @@ export default function Dashboard() {
       {/* Header */}
       <header className="relative overflow-hidden bg-forest text-cream px-5 pt-10 pb-24 rounded-b-[28px]">
         {/* soft decorative circles */}
-        <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-forest-light opacity-60" />
-        <div className="absolute top-20 -right-6 w-24 h-24 rounded-full bg-gold opacity-10" />
+        <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-forest-light opacity-60 float-a" />
+        <div className="absolute top-20 -right-6 w-24 h-24 rounded-full bg-gold opacity-10 float-b" />
+        <div className="absolute bottom-6 -left-10 w-28 h-28 rounded-full bg-forest-light opacity-40 float-b" style={{ animationDelay: '1.5s' }} />
 
         <div className="relative flex justify-between items-center mb-6">
           <div className="flex items-center gap-2.5">
             <img
               src="/IMG_2335.jpeg"
               alt="YK Farms"
-              className="w-10 h-10 rounded-full object-cover ring-2 ring-gold/60"
+              className="w-10 h-10 rounded-full object-cover ring-2 ring-gold/60 pop-in"
             />
             <div>
               <p className="text-[11px] tracking-[0.14em] uppercase text-gold font-semibold leading-none">
@@ -170,8 +172,8 @@ export default function Dashboard() {
           </button>
         </div>
 
-        <div className="relative">
-          <h1 className="text-2xl font-semibold leading-tight">{greeting()} 👋</h1>
+        <div className="relative fade-up" style={{ animationDelay: '120ms' }}>
+          <h1 className="text-2xl font-semibold leading-tight">{greeting()} <span className="wave">👋</span></h1>
           <p className="text-sm text-cream/70 mt-1">Here's how the farm is doing today.</p>
         </div>
       </header>
@@ -190,7 +192,7 @@ export default function Dashboard() {
         )}
 
         {/* Today's sales hero */}
-        <div className="metric-card shadow-card p-5 mb-4 fade-up">
+        <div className="metric-card shadow-card p-5 mb-4 fade-up shine">
           <div className="flex items-center justify-between mb-3">
             <p className="text-xs uppercase tracking-wider text-ink/50 font-semibold">Today's Sales</p>
             <span className="text-[11px] font-semibold text-moss bg-moss/10 rounded-full px-2.5 py-1">
@@ -202,23 +204,24 @@ export default function Dashboard() {
           ) : (
             <p className="tabular text-[34px] leading-none font-bold text-forest">
               <span className="text-lg font-semibold text-forest/60 mr-1 align-top">GH₵</span>
-              {money(todaySales)}
+              <CountUp value={todaySales} format={money} />
             </p>
           )}
         </div>
 
         {/* Quick actions */}
         <div className="grid grid-cols-4 gap-2.5 mb-5 fade-up" style={{ animationDelay: '60ms' }}>
-          {quickActions.map((a) => (
+          {quickActions.map((a, i) => (
             <Link
               key={a.href}
               href={a.href}
-              className="flex flex-col items-center gap-1.5 active:scale-95 transition-transform"
+              className="flex flex-col items-center gap-1.5 active:scale-95 transition-transform pop-in"
+              style={{ animationDelay: `${180 + i * 70}ms` }}
             >
               <span
                 className={`w-14 h-14 rounded-2xl flex items-center justify-center ${
                   a.primary
-                    ? 'bg-gold text-forest shadow-lift'
+                    ? 'bg-gold text-forest shadow-lift pulse-ring'
                     : 'bg-white text-forest shadow-card border border-forest/5'
                 }`}
               >
@@ -242,7 +245,7 @@ export default function Dashboard() {
             {loading ? (
               <div className="h-6 w-24 bg-ink/5 rounded animate-pulse mt-1" />
             ) : (
-              <p className="tabular text-lg font-bold text-clay mt-0.5">GH₵{money(totalDebt)}</p>
+              <p className="tabular text-lg font-bold text-clay mt-0.5">GH₵<CountUp value={totalDebt} format={money} /></p>
             )}
           </Link>
 
@@ -296,7 +299,7 @@ export default function Dashboard() {
             className="receipt-card p-5 mb-4 flex items-center gap-4 fade-up"
             style={{ animationDelay: '220ms' }}
           >
-            <span className="text-3xl">🥚</span>
+            <span className="text-3xl wobble">🥚</span>
             <div className="flex-1">
               <p className="text-sm font-semibold text-forest">No sales yet today</p>
               <p className="text-xs text-ink/50 mt-0.5">Tap here to record your first one.</p>

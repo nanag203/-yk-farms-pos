@@ -78,6 +78,80 @@ button:active:not(:disabled) {
   animation: fadeUp 320ms ease both;
 }
 
+/* ---------- YK Farms flagship motion ---------- */
+
+/* Slow drifting circles behind the green header */
+@keyframes floatA {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-14px, 10px) scale(1.06); }
+}
+@keyframes floatB {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(10px, -12px); }
+}
+.float-a { animation: floatA 9s ease-in-out infinite; }
+.float-b { animation: floatB 7s ease-in-out infinite; }
+
+/* Things that pop in with a little bounce */
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.6); }
+  70% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.pop-in { animation: popIn 480ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+
+/* Gold light sweeping across a card or button */
+@keyframes shine {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  60%, 100% { transform: translateX(260%) skewX(-20deg); }
+}
+.shine { position: relative; overflow: hidden; }
+.shine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(232, 184, 75, 0.28), transparent);
+  animation: shine 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Soft gold pulse ring for the main action */
+@keyframes ring {
+  0% { box-shadow: 0 0 0 0 rgba(232, 184, 75, 0.55); }
+  80%, 100% { box-shadow: 0 0 0 12px rgba(232, 184, 75, 0); }
+}
+.pulse-ring { animation: ring 2.4s ease-out infinite; }
+
+/* Rotating gold ring around the logo */
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin-slow { animation: spin 14s linear infinite; }
+
+/* Gentle egg wobble */
+@keyframes wobble {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-8deg); }
+  75% { transform: rotate(8deg); }
+}
+.wobble { display: inline-block; animation: wobble 2.8s ease-in-out infinite; transform-origin: 50% 90%; }
+
+/* Wave hand on the greeting */
+@keyframes wave {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  10%, 30% { transform: rotate(14deg); }
+  20%, 40% { transform: rotate(-8deg); }
+}
+.wave { display: inline-block; animation: wave 2.6s ease-in-out 600ms 2; transform-origin: 70% 80%; }
+
+/* Login card rising up */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise { animation: rise 620ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;
