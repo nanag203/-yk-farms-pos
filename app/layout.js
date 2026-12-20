@@ -1,6 +1,7 @@
 import { Poppins } from 'next/font/google';
 import './globals.css';
 import InactivityLogout from '../components/InactivityLogout';
+import SmoothScroll from '../components/SmoothScroll';
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -32,6 +33,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body className={`${poppins.variable} font-body bg-cream text-ink`}>
         <InactivityLogout />
+        <SmoothScroll />
         {children}
       </body>
     </html>
