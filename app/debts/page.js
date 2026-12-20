@@ -4,6 +4,25 @@ import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabaseClient';
 import BottomNav from '@/components/BottomNav';
 
+// Turns a saved Ghana number (024..., +233 24..., 24...) into wa.me format (23324...).
+function waNumber(phone) {
+  const digits = String(phone || '').replace(/\D/g, '');
+  if (digits.startsWith('233') && digits.length === 12) return digits;
+  if (digits.startsWith('0') && digits.length === 10) return '233' + digits.slice(1);
+  if (digits.length === 9) return '233' + digits;
+  return null;
+}
+
+function reminderLink(name, phone, balance) {
+  const num = waNumber(phone);
+  if (!num) return null;
+  const first = String(name || '').trim().split(' ')[0] || 'there';
+  const text =
+    `Hello ${first}, this is YK Farms. A gentle reminder that your balance with us is GH₵${Number(balance).toFixed(2)}. ` +
+    `Whenever you are ready to settle, just let us know. Thank you! 🙏`;
+  return `https://wa.me/${num}?text=${encodeURIComponent(text)}`;
+}
+
 export default function Debts() {
   const [debts, setDebts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -91,6 +110,21 @@ export default function Debts() {
                     GH₵{Number(d.balance).toFixed(2)}
                   </p>
                 </div>
+                {(() => {
+                  const link = reminderLink(d.customers?.name, d.customers?.phone, d.balance);
+                  return link ? (
+                    <a
+                      href={link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block text-center text-sm font-medium text-forest border border-forest/40 rounded-md py-2 mb-2"
+                    >
+                      Remind on WhatsApp
+                    </a>
+                  ) : (
+                    <p className="text-xs text-ink/40 mb-2">No valid phone number saved, so no WhatsApp reminder.</p>
+                  );
+                })()}
                 <div className="flex gap-2">
                   <input
                     type="number"
